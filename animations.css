@@ -1,0 +1,175 @@
+/* ============================================
+   KEYVAULT — Animations
+   Scroll-triggered and continuous animations
+   ============================================ */
+
+/* ========== Animate-in (Hero elements) ========== */
+.animate-in {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 1.2s var(--ease-smooth), transform 1.2s var(--ease-smooth);
+}
+
+.animate-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Stagger hero animations */
+.hero-content .animate-in:nth-child(1) { transition-delay: 0.2s; }
+.hero-content .animate-in:nth-child(2) { transition-delay: 0.35s; }
+.hero-content .animate-in:nth-child(3) { transition-delay: 0.5s; }
+.hero-content .animate-in:nth-child(4) { transition-delay: 0.65s; }
+
+.hero-3d-hint.animate-in { transition-delay: 1.0s; }
+.hero-stats-bar.animate-in { transition-delay: 1.2s; }
+.scroll-indicator.animate-in { transition-delay: 1.4s; }
+
+/* ========== Scroll-triggered animations ========== */
+.animate-on-scroll {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.7s var(--ease-smooth), transform 0.7s var(--ease-smooth);
+}
+
+.animate-on-scroll.in-view {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Stagger cards */
+.switch-cards .animate-on-scroll:nth-child(1) { transition-delay: 0.1s; }
+.switch-cards .animate-on-scroll:nth-child(2) { transition-delay: 0.25s; }
+.switch-cards .animate-on-scroll:nth-child(3) { transition-delay: 0.4s; }
+
+.product-cards .animate-on-scroll:nth-child(1) { transition-delay: 0.1s; }
+.product-cards .animate-on-scroll:nth-child(2) { transition-delay: 0.25s; }
+.product-cards .animate-on-scroll:nth-child(3) { transition-delay: 0.4s; }
+
+.detail-features .animate-on-scroll:nth-child(1) { transition-delay: 0.1s; }
+.detail-features .animate-on-scroll:nth-child(2) { transition-delay: 0.2s; }
+.detail-features .animate-on-scroll:nth-child(3) { transition-delay: 0.3s; }
+.detail-features .animate-on-scroll:nth-child(4) { transition-delay: 0.4s; }
+
+/* ========== Parallax Floating ========== */
+@keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    33% { transform: translateY(-10px) rotate(0.5deg); }
+    66% { transform: translateY(-5px) rotate(-0.5deg); }
+}
+
+@keyframes floatSlow {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+@keyframes orbFloat {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    25% { transform: translate(20px, -15px) scale(1.05); }
+    50% { transform: translate(-10px, -25px) scale(1); }
+    75% { transform: translate(-20px, -10px) scale(0.95); }
+}
+
+.gradient-orb {
+    animation: orbFloat 20s ease-in-out infinite;
+}
+
+.orb-2 { animation-delay: -5s; }
+.orb-3 { animation-delay: -10s; }
+.orb-4 { animation-delay: -3s; }
+.orb-5 { animation-delay: -7s; }
+.orb-6 { animation-delay: -12s; }
+.orb-7 { animation-delay: -2s; }
+.orb-8 { animation-delay: -8s; }
+.orb-9 { animation-delay: -14s; }
+.orb-10 { animation-delay: -6s; }
+
+/* ========== Glow Pulse ========== */
+@keyframes glowPulse {
+    0%, 100% { box-shadow: 0 0 20px rgba(168, 85, 247, 0.2); }
+    50% { box-shadow: 0 0 40px rgba(168, 85, 247, 0.4), 0 0 80px rgba(168, 85, 247, 0.1); }
+}
+
+/* ========== Key RGB Animation ========== */
+@keyframes rgbWave {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 200% 50%; }
+}
+
+.kb-key.rgb-active {
+    animation: rgbWave 3s linear infinite;
+    background-size: 200% 200%;
+}
+
+/* ========== Smooth scale hover ========== */
+@keyframes subtleScale {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+}
+
+/* ========== Typing animation ========== */
+@keyframes typing {
+    from { width: 0; }
+    to { width: 100%; }
+}
+
+@keyframes blink {
+    50% { border-color: transparent; }
+}
+
+/* ========== Shimmer ========== */
+@keyframes shimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+/* ========== Breathe for RGB ========== */
+@keyframes breathe {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+}
+
+/* ========== Reactive flash ========== */
+@keyframes reactiveFlash {
+    0% { box-shadow: 0 0 20px currentColor, inset 0 0 10px currentColor; opacity: 1; }
+    100% { box-shadow: 0 0 0 transparent, inset 0 0 0 transparent; opacity: 0.5; }
+}
+
+/* ========== Page transition ========== */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ========== Spinner ========== */
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ========== Reduce motion ========== */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .animate-in,
+    .animate-on-scroll {
+        opacity: 1;
+        transform: none;
+    }
+
+    .gradient-orb {
+        animation: none;
+    }
+}

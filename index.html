@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KEYVAULT — Premium Mechanical Keyboards</title>
+    <meta name="description" content="Experience the next generation of mechanical keyboards. Premium switches, RGB lighting, and unmatched build quality. KEYVAULT — Engineered for Perfection.">
+    <meta name="keywords" content="mechanical keyboard, premium keyboard, RGB keyboard, custom keyboard, gaming keyboard">
+    <meta name="author" content="KEYVAULT">
+    <meta name="theme-color" content="#0a0a12">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/design-system.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/cursor.css">
+</head>
+<body>
+    <!-- Custom Cursor -->
+    <div class="cursor-dot" id="cursorDot"></div>
+    <div class="cursor-ring" id="cursorRing"></div>
+    <div class="cursor-trail" id="cursorTrail"></div>
+
+    <!-- Preloader -->
+    <div class="preloader" id="preloader">
+        <div class="preloader-inner">
+            <div class="preloader-logo">KEYVAULT</div>
+            <div class="preloader-bar">
+                <div class="preloader-progress" id="preloaderProgress"></div>
+            </div>
+            <div class="preloader-text" id="preloaderText">Loading Experience...</div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="nav" id="mainNav">
+        <div class="nav-container">
+            <a href="#" class="nav-logo" data-cursor="pointer">
+                <span class="logo-icon">⌨</span>
+                <span class="logo-text">KEYVAULT</span>
+            </a>
+            <div class="nav-links" id="navLinks">
+                <a href="#hero" class="nav-link active" data-cursor="pointer">Home</a>
+                <a href="#features" class="nav-link" data-cursor="pointer">Switches</a>
+                <a href="#detail" class="nav-link" data-cursor="pointer">Details</a>
+                <a href="#customize" class="nav-link" data-cursor="pointer">Customize</a>
+                <a href="#product" class="nav-link" data-cursor="pointer">Shop</a>
+                <a href="#contact" class="nav-link" data-cursor="pointer">Contact</a>
+            </div>
+            <div class="nav-actions">
+                <button class="nav-sound-toggle" id="soundToggle" data-cursor="pointer" aria-label="Toggle Sound">
+                    <svg class="sound-icon sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+                        <path d="M19.07 4.93a10 10 0 010 14.14M15.54 8.46a5 5 0 010 7.07"/>
+                    </svg>
+                    <svg class="sound-icon sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none">
+                        <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+                        <line x1="23" y1="9" x2="17" y2="15"/>
+                        <line x1="17" y1="9" x2="23" y2="15"/>
+                    </svg>
+                </button>
+                <button class="btn btn-primary btn-nav" data-cursor="pointer">
+                    <span>Order Now</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </button>
+            </div>
+            <button class="nav-hamburger" id="hamburger" data-cursor="pointer" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-inner">
+            <a href="#hero" class="mobile-link" data-cursor="pointer">Home</a>
+            <a href="#features" class="mobile-link" data-cursor="pointer">Switches</a>
+            <a href="#detail" class="mobile-link" data-cursor="pointer">Details</a>
+            <a href="#customize" class="mobile-link" data-cursor="pointer">Customize</a>
+            <a href="#product" class="mobile-link" data-cursor="pointer">Shop</a>
+            <a href="#contact" class="mobile-link" data-cursor="pointer">Contact</a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+
+        <!-- SECTION 1: Hero -->
+        <section class="section hero-section" id="hero">
+            <div class="hero-bg">
+                <div class="gradient-orb orb-1"></div>
+                <div class="gradient-orb orb-2"></div>
+                <div class="grid-overlay"></div>
+                <div class="hero-vignette"></div>
+            </div>
+
+            <!-- 3D Keyboard takes center stage - FULL SCREEN CENTER -->
+            <div class="hero-3d-container" id="hero3d">
+                <!-- Three.js canvas will be injected here -->
+            </div>
+
+            <!-- Floating interaction hint -->
+            <div class="hero-3d-hint animate-in">
+                <span>🖱️ Move mouse to rotate • Click to change RGB</span>
+            </div>
+
+            <!-- Stats Bar (Moved to a minimal glass panel at the bottom) -->
+            <div class="hero-stats-bar animate-in">
+                <div class="stat-item">
+                    <span class="stat-value">87</span>
+                    <span class="stat-label">Keys</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-value">16.8M</span>
+                    <span class="stat-label">Colors</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-value">1ms</span>
+                    <span class="stat-label">Response</span>
+                </div>
+            </div>
+
+            <div class="scroll-indicator animate-in" id="scrollIndicator">
+                <div class="scroll-mouse">
+                    <div class="scroll-wheel"></div>
+                </div>
+                <span>Scroll to explore</span>
+            </div>
+        </section>
+
+        <!-- SECTION 2: Features / Switch Types -->
+        <section class="section features-section" id="features">
+            <div class="section-bg">
+                <div class="gradient-orb orb-4"></div>
+            </div>
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag animate-on-scroll">02 — SWITCHES</span>
+                    <h2 class="section-title animate-on-scroll">
+                        Choose Your <span class="text-gradient">Perfect Switch</span>
+                    </h2>
+                    <p class="section-subtitle animate-on-scroll">
+                        Every keystroke matters. Select from our curated collection of premium mechanical switches, each engineered for a distinct typing experience.
+                    </p>
+                </div>
+                <div class="switch-cards">
+                    <!-- Red Switch -->
+                    <div class="switch-card glass-card animate-on-scroll" data-switch="red" data-cursor="pointer">
+                        <div class="switch-glow" style="--glow-color: #ff4757;"></div>
+                        <div class="switch-visual">
+                            <div class="switch-3d" id="switchRed">
+                                <div class="switch-body" style="--switch-color: #ff4757;">
+                                    <div class="switch-stem"></div>
+                                    <div class="switch-spring"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="switch-info">
+                            <h3 class="switch-name">Cherry MX Red</h3>
+                            <span class="switch-type">Linear</span>
+                            <p class="switch-desc">Smooth, consistent keystroke with no tactile bump. Ideal for gaming with fast actuation.</p>
+                            <div class="switch-specs">
+                                <div class="spec">
+                                    <span class="spec-label">Force</span>
+                                    <span class="spec-value">45g</span>
+                                </div>
+                                <div class="spec">
+                                    <span class="spec-label">Travel</span>
+                                    <span class="spec-value">2.0mm</span>
+                                </div>
+                                <div class="spec">
+                                    <span class="spec-label">Sound</span>
+                                    <div class="spec-bar"><div class="spec-fill" style="width: 30%"></div></div>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="switch-play-btn" data-sound="red" data-cursor="pointer" aria-label="Play Red Switch Sound">
+                            <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                                <path d="M8 5v14l11-7z"/>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- Blue Switch -->
+                    <div class="switch-card glass-card animate-on-scroll" data-switch="blue" data-cursor="pointer">
+                        <div class="switch-glow" style="--glow-color: #3742fa;"></div>
+                        <div class="switch-visual">
+                            <div class="switch-3d" id="switchBlue">
+                                <div class="switch-body" style="--switch-color: #3742fa;">
+                                    <div class="switch-stem"></div>
+                                    <div class="switch-spring"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="switch-info">
+                            <h3 class="switch-name">Cherry MX Blue</h3>
+                            <span class="switch-type">Clicky</span>
+                            <p class="switch-desc">Satisfying audible click with a tactile bump. Perfect for typists who love feedback.</p>
+                            <div class="switch-specs">
+                                <div class="spec">
+                                    <span class="spec-label">Force</span>
+                                    <span class="spec-value">50g</span>
+                                </div>
+                                <div class="spec">
+                                    <span class="spec-label">Travel</span>
+                                    <span class="spec-value">2.2mm</span>
+                                </div>
+                                <div class="spec">
+                                    <span class="spec-label">Sound</span>
+                                    <div class="spec-bar"><div class="spec-fill" style="width: 90%"></div></div>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="switch-play-btn" data-sound="blue" data-cursor="pointer" aria-label="Play Blue Switch Sound">
+                            <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                                <path d="M8 5v14l11-7z"/>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- Brown Switch -->
+                    <div class="switch-card glass-card animate-on-scroll" data-switch="brown" data-cursor="pointer">
+                        <div class="switch-glow" style="--glow-color: #c4803c;"></div>
+                        <div class="switch-visual">
+                            <div class="switch-3d" id="switchBrown">
+                                <div class="switch-body" style="--switch-color: #c4803c;">
+                                    <div class="switch-stem"></div>
+                                    <div class="switch-spring"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="switch-info">
+                            <h3 class="switch-name">Cherry MX Brown</h3>
+                            <span class="switch-type">Tactile</span>
+                            <p class="switch-desc">Gentle tactile bump without the click. The versatile choice for work and play.</p>
+                            <div class="switch-specs">
+                                <div class="spec">
+                                    <span class="spec-label">Force</span>
+                                    <span class="spec-value">45g</span>
+                                </div>
+                                <div class="spec">
+                                    <span class="spec-label">Travel</span>
+                                    <span class="spec-value">2.0mm</span>
+                                </div>
+                                <div class="spec">
+                                    <span class="spec-label">Sound</span>
+                                    <div class="spec-bar"><div class="spec-fill" style="width: 55%"></div></div>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="switch-play-btn" data-sound="brown" data-cursor="pointer" aria-label="Play Brown Switch Sound">
+                            <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                                <path d="M8 5v14l11-7z"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: Detail / Zoom -->
+        <section class="section detail-section" id="detail">
+            <div class="section-bg">
+                <div class="gradient-orb orb-5"></div>
+                <div class="gradient-orb orb-6"></div>
+            </div>
+            <div class="container">
+                <div class="detail-grid">
+                    <div class="detail-content">
+                        <span class="section-tag animate-on-scroll">03 — CRAFTSMANSHIP</span>
+                        <h2 class="section-title animate-on-scroll">
+                            Every Detail, <span class="text-gradient">Perfected</span>
+                        </h2>
+                        <p class="section-subtitle animate-on-scroll">
+                            From the double-shot PBT keycaps to the hot-swappable switches, every component is meticulously selected for premium feel.
+                        </p>
+                        <div class="detail-features">
+                            <div class="detail-feature animate-on-scroll" data-cursor="pointer">
+                                <div class="feature-icon glass-card">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="28" height="28">
+                                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                                    </svg>
+                                </div>
+                                <div class="feature-text">
+                                    <h4>Double-Shot PBT Keycaps</h4>
+                                    <p>Legends that never fade, with a satisfying textured finish.</p>
+                                </div>
+                            </div>
+                            <div class="detail-feature animate-on-scroll" data-cursor="pointer">
+                                <div class="feature-icon glass-card">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="28" height="28">
+                                        <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+                                    </svg>
+                                </div>
+                                <div class="feature-text">
+                                    <h4>Hot-Swappable Sockets</h4>
+                                    <p>Change switches in seconds without soldering.</p>
+                                </div>
+                            </div>
+                            <div class="detail-feature animate-on-scroll" data-cursor="pointer">
+                                <div class="feature-icon glass-card">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="28" height="28">
+                                        <rect x="2" y="3" width="20" height="14" rx="2"/>
+                                        <path d="M8 21h8M12 17v4"/>
+                                    </svg>
+                                </div>
+                                <div class="feature-text">
+                                    <h4>5052 Aluminum Frame</h4>
+                                    <p>Aircraft-grade aluminum for premium weight and durability.</p>
+                                </div>
+                            </div>
+                            <div class="detail-feature animate-on-scroll" data-cursor="pointer">
+                                <div class="feature-icon glass-card">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="28" height="28">
+                                        <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/>
+                                        <path d="M12 6v6l4 2"/>
+                                    </svg>
+                                </div>
+                                <div class="feature-text">
+                                    <h4>1000Hz Polling Rate</h4>
+                                    <p>Ultra-fast 1ms response time for competitive gaming.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="detail-visual animate-on-scroll">
+                        <div class="detail-3d-container" id="detail3d">
+                            <!-- Keycap 3D view -->
+                        </div>
+                        <div class="detail-floating-cards">
+                            <div class="floating-card glass-card fc-1">
+                                <span class="fc-label">Material</span>
+                                <span class="fc-value">PBT Plastic</span>
+                            </div>
+                            <div class="floating-card glass-card fc-2">
+                                <span class="fc-label">Profile</span>
+                                <span class="fc-value">Cherry</span>
+                            </div>
+                            <div class="floating-card glass-card fc-3">
+                                <span class="fc-label">Thickness</span>
+                                <span class="fc-value">1.5mm</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: Customization / RGB -->
+        <section class="section customize-section" id="customize">
+            <div class="section-bg">
+                <div class="gradient-orb orb-7"></div>
+            </div>
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag animate-on-scroll">04 — CUSTOMIZE</span>
+                    <h2 class="section-title animate-on-scroll">
+                        Make It <span class="text-gradient">Yours</span>
+                    </h2>
+                    <p class="section-subtitle animate-on-scroll">
+                        16.8 million colors, unlimited possibilities. Customize your RGB lighting to match your mood, setup, or personality.
+                    </p>
+                </div>
+                <div class="customize-container">
+                    <div class="customize-preview animate-on-scroll">
+                        <div class="keyboard-preview" id="keyboardPreview">
+                            <div class="kb-row">
+                                <div class="kb-key" data-key="esc">Esc</div>
+                                <div class="kb-key" data-key="f1">F1</div>
+                                <div class="kb-key" data-key="f2">F2</div>
+                                <div class="kb-key" data-key="f3">F3</div>
+                                <div class="kb-key" data-key="f4">F4</div>
+                                <div class="kb-key" data-key="f5">F5</div>
+                                <div class="kb-key" data-key="f6">F6</div>
+                                <div class="kb-key" data-key="f7">F7</div>
+                                <div class="kb-key" data-key="f8">F8</div>
+                                <div class="kb-key" data-key="f9">F9</div>
+                                <div class="kb-key" data-key="f10">F10</div>
+                                <div class="kb-key" data-key="f11">F11</div>
+                                <div class="kb-key" data-key="f12">F12</div>
+                                <div class="kb-key" data-key="del">Del</div>
+                            </div>
+                            <div class="kb-row">
+                                <div class="kb-key kb-key-wide" data-key="grave">`</div>
+                                <div class="kb-key" data-key="1">1</div>
+                                <div class="kb-key" data-key="2">2</div>
+                                <div class="kb-key" data-key="3">3</div>
+                                <div class="kb-key" data-key="4">4</div>
+                                <div class="kb-key" data-key="5">5</div>
+                                <div class="kb-key" data-key="6">6</div>
+                                <div class="kb-key" data-key="7">7</div>
+                                <div class="kb-key" data-key="8">8</div>
+                                <div class="kb-key" data-key="9">9</div>
+                                <div class="kb-key" data-key="0">0</div>
+                                <div class="kb-key" data-key="minus">-</div>
+                                <div class="kb-key" data-key="equal">=</div>
+                                <div class="kb-key kb-key-wide" data-key="backspace">⌫</div>
+                            </div>
+                            <div class="kb-row">
+                                <div class="kb-key kb-key-wide" data-key="tab">Tab</div>
+                                <div class="kb-key" data-key="q">Q</div>
+                                <div class="kb-key" data-key="w">W</div>
+                                <div class="kb-key" data-key="e">E</div>
+                                <div class="kb-key" data-key="r">R</div>
+                                <div class="kb-key" data-key="t">T</div>
+                                <div class="kb-key" data-key="y">Y</div>
+                                <div class="kb-key" data-key="u">U</div>
+                                <div class="kb-key" data-key="i">I</div>
+                                <div class="kb-key" data-key="o">O</div>
+                                <div class="kb-key" data-key="p">P</div>
+                                <div class="kb-key" data-key="bracket-l">[</div>
+                                <div class="kb-key" data-key="bracket-r">]</div>
+                                <div class="kb-key kb-key-wide" data-key="backslash">\</div>
+                            </div>
+                            <div class="kb-row">
+                                <div class="kb-key kb-key-wider" data-key="caps">Caps</div>
+                                <div class="kb-key" data-key="a">A</div>
+                                <div class="kb-key" data-key="s">S</div>
+                                <div class="kb-key" data-key="d">D</div>
+                                <div class="kb-key" data-key="f">F</div>
+                                <div class="kb-key" data-key="g">G</div>
+                                <div class="kb-key" data-key="h">H</div>
+                                <div class="kb-key" data-key="j">J</div>
+                                <div class="kb-key" data-key="k">K</div>
+                                <div class="kb-key" data-key="l">L</div>
+                                <div class="kb-key" data-key="semicolon">;</div>
+                                <div class="kb-key" data-key="quote">'</div>
+                                <div class="kb-key kb-key-wider" data-key="enter">Enter</div>
+                            </div>
+                            <div class="kb-row">
+                                <div class="kb-key kb-key-widest" data-key="shift-l">Shift</div>
+                                <div class="kb-key" data-key="z">Z</div>
+                                <div class="kb-key" data-key="x">X</div>
+                                <div class="kb-key" data-key="c">C</div>
+                                <div class="kb-key" data-key="v">V</div>
+                                <div class="kb-key" data-key="b">B</div>
+                                <div class="kb-key" data-key="n">N</div>
+                                <div class="kb-key" data-key="m">M</div>
+                                <div class="kb-key" data-key="comma">,</div>
+                                <div class="kb-key" data-key="period">.</div>
+                                <div class="kb-key" data-key="slash">/</div>
+                                <div class="kb-key kb-key-widest" data-key="shift-r">Shift</div>
+                            </div>
+                            <div class="kb-row">
+                                <div class="kb-key kb-key-wide" data-key="ctrl-l">Ctrl</div>
+                                <div class="kb-key" data-key="win">Win</div>
+                                <div class="kb-key" data-key="alt-l">Alt</div>
+                                <div class="kb-key kb-key-space" data-key="space"></div>
+                                <div class="kb-key" data-key="alt-r">Alt</div>
+                                <div class="kb-key" data-key="fn">Fn</div>
+                                <div class="kb-key" data-key="menu">☰</div>
+                                <div class="kb-key kb-key-wide" data-key="ctrl-r">Ctrl</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="customize-controls animate-on-scroll">
+                        <div class="control-group glass-card">
+                            <h4 class="control-title">Lighting Mode</h4>
+                            <div class="mode-buttons">
+                                <button class="mode-btn active" data-mode="wave" data-cursor="pointer">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="20" height="20">
+                                        <path d="M2 12c2-3 4-3 6 0s4 3 6 0 4-3 6 0"/>
+                                    </svg>
+                                    <span>Wave</span>
+                                </button>
+                                <button class="mode-btn" data-mode="breathe" data-cursor="pointer">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="20" height="20">
+                                        <circle cx="12" cy="12" r="9"/>
+                                        <circle cx="12" cy="12" r="4"/>
+                                    </svg>
+                                    <span>Breathe</span>
+                                </button>
+                                <button class="mode-btn" data-mode="reactive" data-cursor="pointer">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="20" height="20">
+                                        <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+                                    </svg>
+                                    <span>Reactive</span>
+                                </button>
+                                <button class="mode-btn" data-mode="static" data-cursor="pointer">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="20" height="20">
+                                        <rect x="6" y="6" width="12" height="12" rx="2"/>
+                                    </svg>
+                                    <span>Static</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="control-group glass-card">
+                            <h4 class="control-title">Color Preset</h4>
+                            <div class="color-presets">
+                                <button class="color-preset active" data-colors='["#a855f7","#6366f1","#ec4899"]' style="background: linear-gradient(135deg, #a855f7, #6366f1, #ec4899)" data-cursor="pointer" aria-label="Purple Pink Gradient"></button>
+                                <button class="color-preset" data-colors='["#06b6d4","#3b82f6","#8b5cf6"]' style="background: linear-gradient(135deg, #06b6d4, #3b82f6, #8b5cf6)" data-cursor="pointer" aria-label="Cyan Blue Gradient"></button>
+                                <button class="color-preset" data-colors='["#f43f5e","#f97316","#eab308"]' style="background: linear-gradient(135deg, #f43f5e, #f97316, #eab308)" data-cursor="pointer" aria-label="Red Orange Gradient"></button>
+                                <button class="color-preset" data-colors='["#22c55e","#10b981","#06b6d4"]' style="background: linear-gradient(135deg, #22c55e, #10b981, #06b6d4)" data-cursor="pointer" aria-label="Green Teal Gradient"></button>
+                                <button class="color-preset" data-colors='["#f8fafc","#e2e8f0","#94a3b8"]' style="background: linear-gradient(135deg, #f8fafc, #e2e8f0, #94a3b8)" data-cursor="pointer" aria-label="White Silver Gradient"></button>
+                            </div>
+                        </div>
+                        <div class="control-group glass-card">
+                            <h4 class="control-title">Brightness</h4>
+                            <div class="slider-container">
+                                <input type="range" min="0" max="100" value="80" class="custom-slider" id="brightnessSlider" data-cursor="pointer">
+                                <div class="slider-labels">
+                                    <span>0%</span>
+                                    <span id="brightnessValue">80%</span>
+                                    <span>100%</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="control-group glass-card">
+                            <h4 class="control-title">Speed</h4>
+                            <div class="slider-container">
+                                <input type="range" min="1" max="10" value="5" class="custom-slider" id="speedSlider" data-cursor="pointer">
+                                <div class="slider-labels">
+                                    <span>Slow</span>
+                                    <span id="speedValue">5</span>
+                                    <span>Fast</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: Product / Purchase -->
+        <section class="section product-section" id="product">
+            <div class="section-bg">
+                <div class="gradient-orb orb-8"></div>
+                <div class="gradient-orb orb-9"></div>
+            </div>
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag animate-on-scroll">05 — SHOP</span>
+                    <h2 class="section-title animate-on-scroll">
+                        Choose Your <span class="text-gradient">KEYVAULT</span>
+                    </h2>
+                    <p class="section-subtitle animate-on-scroll">
+                        Three tiers of excellence. Every edition delivers the KEYVAULT experience.
+                    </p>
+                </div>
+                <div class="product-cards">
+                    <div class="product-card glass-card animate-on-scroll" data-cursor="pointer">
+                        <div class="product-badge">Essential</div>
+                        <div class="product-visual">
+                            <div class="product-kb-mini" style="--kb-accent: #94a3b8;"></div>
+                        </div>
+                        <h3 class="product-name">KEYVAULT Essential</h3>
+                        <p class="product-desc">TKL layout, Cherry MX Red, White LED backlighting, ABS keycaps</p>
+                        <ul class="product-features-list">
+                            <li>✓ Cherry MX Red Switches</li>
+                            <li>✓ White LED Backlighting</li>
+                            <li>✓ ABS Double-Shot Keycaps</li>
+                            <li>✓ USB-C Connection</li>
+                            <li>✗ Wireless Connectivity</li>
+                            <li>✗ Full RGB Customization</li>
+                        </ul>
+                        <div class="product-price">
+                            <span class="price-currency">$</span>
+                            <span class="price-amount">149</span>
+                        </div>
+                        <button class="btn btn-ghost btn-product" data-cursor="pointer">
+                            <span>Add to Cart</span>
+                        </button>
+                    </div>
+
+                    <div class="product-card glass-card product-featured animate-on-scroll" data-cursor="pointer">
+                        <div class="product-badge product-badge-featured">Most Popular</div>
+                        <div class="product-visual">
+                            <div class="product-kb-mini" style="--kb-accent: #a855f7;"></div>
+                        </div>
+                        <h3 class="product-name">KEYVAULT Pro</h3>
+                        <p class="product-desc">TKL layout, Hot-swap, Per-key RGB, PBT keycaps, Wireless</p>
+                        <ul class="product-features-list">
+                            <li>✓ Hot-Swappable Switches</li>
+                            <li>✓ Per-Key RGB Lighting</li>
+                            <li>✓ PBT Double-Shot Keycaps</li>
+                            <li>✓ USB-C + Bluetooth 5.2</li>
+                            <li>✓ 4000mAh Battery</li>
+                            <li>✓ Aluminum Top Plate</li>
+                        </ul>
+                        <div class="product-price">
+                            <span class="price-currency">$</span>
+                            <span class="price-amount">299</span>
+                        </div>
+                        <button class="btn btn-primary btn-product" data-cursor="pointer">
+                            <span class="btn-glow"></span>
+                            <span class="btn-text">Add to Cart</span>
+                        </button>
+                    </div>
+
+                    <div class="product-card glass-card animate-on-scroll" data-cursor="pointer">
+                        <div class="product-badge">Limited Edition</div>
+                        <div class="product-visual">
+                            <div class="product-kb-mini" style="--kb-accent: #f59e0b;"></div>
+                        </div>
+                        <h3 class="product-name">KEYVAULT Elite</h3>
+                        <p class="product-desc">Full aluminum CNC, Gasket mount, Premium stabs, Custom artisans</p>
+                        <ul class="product-features-list">
+                            <li>✓ CNC Aluminum Case</li>
+                            <li>✓ Gasket Mount Design</li>
+                            <li>✓ Durock V2 Stabilizers</li>
+                            <li>✓ Custom Artisan Keycaps</li>
+                            <li>✓ USB-C + BT + 2.4GHz</li>
+                            <li>✓ Carrying Case Included</li>
+                        </ul>
+                        <div class="product-price">
+                            <span class="price-currency">$</span>
+                            <span class="price-amount">499</span>
+                        </div>
+                        <button class="btn btn-ghost btn-product" data-cursor="pointer">
+                            <span>Add to Cart</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 6: Contact / CTA -->
+        <section class="section contact-section" id="contact">
+            <div class="section-bg">
+                <div class="gradient-orb orb-10"></div>
+            </div>
+            <div class="container">
+                <div class="cta-container glass-card animate-on-scroll">
+                    <div class="cta-content">
+                        <span class="section-tag">06 — CONNECT</span>
+                        <h2 class="section-title">
+                            Ready to <span class="text-gradient">Upgrade</span>?
+                        </h2>
+                        <p class="section-subtitle">
+                            Join 50,000+ keyboard enthusiasts. Get exclusive access to new releases, limited editions, and community events.
+                        </p>
+                        <form class="cta-form" id="ctaForm">
+                            <div class="form-group">
+                                <input type="email" class="form-input" id="emailInput" placeholder="Enter your email" required data-cursor="pointer">
+                                <button type="submit" class="btn btn-primary btn-submit" data-cursor="pointer">
+                                    <span class="btn-glow"></span>
+                                    <span class="btn-text">Join Waitlist</span>
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+                                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            <p class="form-note">No spam, ever. Unsubscribe anytime.</p>
+                        </form>
+                    </div>
+                    <div class="cta-visual">
+                        <div class="cta-keyboard-glow"></div>
+                    </div>
+                </div>
+                <div class="footer-links animate-on-scroll">
+                    <div class="footer-col">
+                        <h5>Product</h5>
+                        <a href="#" data-cursor="pointer">Features</a>
+                        <a href="#" data-cursor="pointer">Specifications</a>
+                        <a href="#" data-cursor="pointer">Compare Models</a>
+                    </div>
+                    <div class="footer-col">
+                        <h5>Support</h5>
+                        <a href="#" data-cursor="pointer">FAQ</a>
+                        <a href="#" data-cursor="pointer">Warranty</a>
+                        <a href="#" data-cursor="pointer">Returns</a>
+                    </div>
+                    <div class="footer-col">
+                        <h5>Company</h5>
+                        <a href="#" data-cursor="pointer">About</a>
+                        <a href="#" data-cursor="pointer">Blog</a>
+                        <a href="#" data-cursor="pointer">Careers</a>
+                    </div>
+                    <div class="footer-col">
+                        <h5>Social</h5>
+                        <a href="#" data-cursor="pointer">Twitter/X</a>
+                        <a href="#" data-cursor="pointer">Discord</a>
+                        <a href="#" data-cursor="pointer">Instagram</a>
+                    </div>
+                </div>
+                <div class="footer-bottom animate-on-scroll">
+                    <span class="footer-logo">KEYVAULT</span>
+                    <span class="footer-copy">© 2026 KEYVAULT. All rights reserved.</span>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Notification Toast -->
+    <div class="toast" id="toast">
+        <div class="toast-inner glass-card">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                <path d="M20 6L9 17l-5-5"/>
+            </svg>
+            <span id="toastMessage">Added to cart!</span>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/cursor.js"></script>
+    <script src="js/keyboard3d.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/rgb-keyboard.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

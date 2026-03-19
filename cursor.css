@@ -1,0 +1,102 @@
+/* ============================================
+   KEYVAULT — Custom Cursor Styles
+   Glowing cursor with smooth trailing effect
+   ============================================ */
+
+.cursor-dot {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 8px;
+    height: 8px;
+    background: var(--color-accent-primary);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: var(--z-cursor);
+    transform: translate(-50%, -50%);
+    transition: width 0.3s var(--ease-smooth),
+                height 0.3s var(--ease-smooth),
+                background 0.3s var(--ease-smooth),
+                opacity 0.3s;
+    box-shadow: 0 0 10px rgba(168, 85, 247, 0.5), 0 0 20px rgba(168, 85, 247, 0.2);
+}
+
+.cursor-ring {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 40px;
+    height: 40px;
+    border: 1.5px solid rgba(168, 85, 247, 0.4);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: var(--z-cursor);
+    transform: translate(-50%, -50%);
+    transition: width 0.3s var(--ease-smooth),
+                height 0.3s var(--ease-smooth),
+                border-color 0.3s var(--ease-smooth),
+                background 0.3s var(--ease-smooth),
+                opacity 0.3s;
+}
+
+.cursor-trail {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: calc(var(--z-cursor) - 1);
+    transform: translate(-50%, -50%);
+    background: radial-gradient(circle, rgba(168, 85, 247, 0.08), transparent 70%);
+    transition: opacity 0.3s;
+}
+
+/* Cursor hover states */
+body.cursor-hover .cursor-dot {
+    width: 14px;
+    height: 14px;
+    background: var(--color-accent-tertiary);
+    box-shadow: 0 0 15px rgba(236, 72, 153, 0.6), 0 0 30px rgba(236, 72, 153, 0.3);
+}
+
+body.cursor-hover .cursor-ring {
+    width: 55px;
+    height: 55px;
+    border-color: rgba(236, 72, 153, 0.3);
+    background: rgba(236, 72, 153, 0.03);
+}
+
+body.cursor-hover .cursor-trail {
+    background: radial-gradient(circle, rgba(236, 72, 153, 0.06), transparent 70%);
+}
+
+/* Cursor click state */
+body.cursor-click .cursor-dot {
+    width: 6px;
+    height: 6px;
+}
+
+body.cursor-click .cursor-ring {
+    width: 30px;
+    height: 30px;
+    border-width: 2px;
+    border-color: rgba(168, 85, 247, 0.6);
+}
+
+/* Cursor hidden state (when leaving window) */
+body.cursor-hidden .cursor-dot,
+body.cursor-hidden .cursor-ring,
+body.cursor-hidden .cursor-trail {
+    opacity: 0;
+}
+
+/* Touch devices */
+@media (hover: none) and (pointer: coarse) {
+    .cursor-dot,
+    .cursor-ring,
+    .cursor-trail {
+        display: none !important;
+    }
+}
